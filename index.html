@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Rage Bait Generator</title><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}[hidden]{display:none!important}</style></head><body><script>try{var t=localStorage.getItem('rb-theme2');if(t===null){var o=localStorage.getItem('rb-theme');t=o==='light'?'day':o==='dark'?'night':'ink'}if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}catch(e){document.documentElement.dataset.theme='ink'}</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Rage Bait Generator</title><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}[hidden]{display:none!important}</style><!--v6h--><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap"><!--/v6h--></head><body><script>try{var t=localStorage.getItem('rb-theme2');if(t===null){var o=localStorage.getItem('rb-theme');t=o==='light'?'day':o==='dark'?'night':'blaze'}if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}catch(e){document.documentElement.dataset.theme='blaze'}</script>
 <style>
 /* Same look as the Philchat generator. Screen 1 "What are they doing?" — a grid of situations.
    Screen 2 — "Rage bait for when they're… [situation]" → the line in a book serif → Shuffle. */
@@ -636,9 +636,9 @@ showWho();
   sb.onclick = () => { on = !on; sb.classList.toggle('muted', !on); try { localStorage.setItem('rb-sound', on ? 'on' : 'off'); } catch(e){} if(on){ wake(); setTimeout(() => play('tick', 1), 30); } };
   /* themes: auto follows the device; the rest are fixed palettes. Ink is the default */
   const TH = [['', 'auto', '#fff', '#111'], ['day', 'day', '#fff', '#111'], ['night', 'night', '#0b0b0b', '#ebebeb'], ['paper', 'paper', '#f5efe3', '#2b241d'],
-    ['newsprint', 'newsprint', '#ecebe6', '#151515'], ['rose', 'rose', '#fbf1f2', '#3d1f27'], ['ink', 'ink', '#0f2240', '#e9eef6'], ['slate', 'slate', '#1b1f24', '#dfe3e8'], ['phosphor', 'phosphor', '#060b06', '#9cf29c']];
+    ['newsprint', 'newsprint', '#ecebe6', '#151515'], ['rose', 'rose', '#fbf1f2', '#3d1f27'], ['blaze', 'blaze', '#ffffff', '#ff2d1a'], ['ink', 'ink', '#0f2240', '#e9eef6'], ['slate', 'slate', '#1b1f24', '#dfe3e8'], ['phosphor', 'phosphor', '#060b06', '#9cf29c']];
   const box = document.createElement('div'); box.id = 'themes'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Themes'); $('theme').parentNode.appendChild(box);
-  try { const t = localStorage.getItem('rb-theme2'); if(t === null){ const o = localStorage.getItem('rb-theme'); r.dataset.theme = o === 'light' ? 'day' : o === 'dark' ? 'night' : 'ink'; } else if(t && TH.some(x => x[0] === t)) r.dataset.theme = t; else delete r.dataset.theme; } catch(e){ r.dataset.theme = 'ink'; }
+  try { const t = localStorage.getItem('rb-theme2'); if(t === null){ const o = localStorage.getItem('rb-theme'); r.dataset.theme = o === 'light' ? 'day' : o === 'dark' ? 'night' : 'blaze'; } else if(t && TH.some(x => x[0] === t)) r.dataset.theme = t; else delete r.dataset.theme; } catch(e){ r.dataset.theme = 'blaze'; }
   const set = k => { if(k) r.dataset.theme = k; else delete r.dataset.theme; try { localStorage.setItem('rb-theme2', k); } catch(e){} draw(); };
   function draw(){ box.innerHTML = ''; const cur = r.dataset.theme || ''; TH.forEach(([k, name, bg, ink]) => { const b = document.createElement('button'); b.setAttribute('aria-pressed', String(k === cur));
       const i = document.createElement('i'); i.textContent = 'Aa'; i.style.background = bg; i.style.color = ink; b.append(i, name); b.onclick = () => { set(k); play('tick', 1.2); }; box.appendChild(b); }); }
@@ -658,4 +658,35 @@ showWho();
   const add = () => { if(out.textContent.trim() && !out.querySelector('.cp')) out.appendChild(mk()); };
   new MutationObserver(add).observe(out, {childList: true}); add(); })();
 </script>
-</body></html>
+<!--v6--><style>
+/* v6: the line is the hero */
+body.on-gen .wrap{max-width:780px}
+.tile .ex{display:none}
+.line{margin-top:40px}
+.out{font-size:clamp(32px,5.4vw,54px)!important;line-height:1.12!important;letter-spacing:-.02em;text-wrap:balance}
+.out.long{font-size:clamp(26px,4.2vw,40px)!important}
+.mid{border-bottom:0;margin-top:18px;padding-bottom:0}
+.foot{margin-top:30px}
+.shuffle{font-size:15.5px!important;padding:13px 22px 13px 18px}
+
+:root[data-theme=blaze]{--ink:#111;--muted:#7a7a7a;--line:#e4e4e4;--bg:#fff;--ring:#e4e4e4;--pop:#fff;--rage:#ff2d1a;color-scheme:light;--soft:#333;--hover:#f2f2f2;--hover-soft:#f7f7f7;--fill:#f3f3f3;--shadow:0 12px 34px rgba(0,0,0,.16),0 0 0 1px #e4e4e4;--sans:Archivo,"Helvetica Neue",Arial,sans-serif;--serif:Archivo,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=blaze] .who-h{font-weight:900!important;font-size:clamp(36px,6.4vw,60px)!important;letter-spacing:-.035em!important;line-height:1!important}
+:root[data-theme=blaze] .mark b{font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+:root[data-theme=blaze] .mark b::after{content:"";}
+:root[data-theme=blaze] .tile{border:2px solid #111;border-radius:6px}
+:root[data-theme=blaze] .tile .sit{font-weight:800;font-size:19px;letter-spacing:-.015em}
+:root[data-theme=blaze] .tile .sit i{color:#888;font-weight:500}
+:root[data-theme=blaze] .tile:hover{background:#ff2d1a;border-color:#ff2d1a;color:#fff}
+:root[data-theme=blaze] .tile:hover .sit i{color:#ffd2cc}
+:root[data-theme=blaze] .anybtn .dot{background:#ff2d1a}
+:root[data-theme=blaze] .trigger .n{font-weight:800;letter-spacing:-.02em}
+:root[data-theme=blaze] .line::before{content:"You say";display:block;font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#ff2d1a;margin-bottom:14px}
+:root[data-theme=blaze] .out{display:inline-block;background:#ff2d1a;color:#fff;font-weight:900!important;letter-spacing:-.03em!important;padding:24px 30px 28px;border-radius:6px;position:relative;max-width:100%}
+:root[data-theme=blaze] .out::after{content:"";position:absolute;left:34px;bottom:-18px;border-style:solid;border-width:18px 18px 0 0;border-color:#ff2d1a transparent transparent transparent}
+:root[data-theme=blaze] .out .cp{color:#ffd2cc}
+:root[data-theme=blaze] .shuffle{background:#111;color:#fff;font-weight:700!important}
+:root[data-theme=blaze] .for b{color:#111}
+@media (max-width:560px){:root[data-theme=blaze] .out{padding:18px 20px 22px}}
+</style><script>
+(function(){var b=document.getElementById('shuffle');if(b){var n=[].slice.call(b.childNodes).filter(function(x){return x.nodeType===3&&x.textContent.trim()}).pop();if(n)n.textContent=' Another one'}})();
+</script><!--/v6--></body></html>
